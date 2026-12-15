@@ -32,7 +32,7 @@ No account, API key, or network connection is needed after installing dependenci
 
 ## Quick start
 
-Use **Python 3.11, 3.12 or 3.13** and Git. Clone the repository and enter it:
+Use **Python 3.12 or 3.13** and Git. Clone the repository and enter it:
 
 ```bash
 git clone https://github.com/ZekeH43/monte-carlo-portfolio-simulator.git
@@ -58,7 +58,7 @@ python -m pip install -r requirements.txt
 python -m risk_reward --plots
 ```
 
-If using Python 3.11, substitute `py -3.11` or `python3.11` when creating the environment. Run the remaining commands from the repository root.
+If using Python 3.13, substitute `py -3.13` or `python3.13` when creating the environment. Run the remaining commands from the repository root.
 
 The default run uses NVDA, 500 paths, 252 trading steps, seed 42, and a starting value of 2,500. It prints the historical date range and writes these files to the ignored `artifacts/` directory:
 
@@ -122,7 +122,7 @@ python -m pytest -q
 python scripts/check_notebooks.py
 ```
 
-GitHub Actions runs these checks on Python 3.11, 3.12 and 3.13. Notebook execution saves copies under `artifacts/notebooks/` and leaves the source files unchanged.
+GitHub Actions runs these checks on Python 3.12 and 3.13. Notebook execution saves copies under `artifacts/notebooks/` and leaves the source files unchanged.
 
 ## Changes from the original experiment
 
