@@ -1,6 +1,6 @@
-# Read, run, and explain the project
+# Code walkthrough
 
-This guide follows one example through the code. Run it yourself, change a setting, and explain the result in your own words before using the project in an interview.
+This guide follows one example through the code, from the command line to the saved summary.
 
 ## Follow a request through the files
 
@@ -46,9 +46,7 @@ python -m risk_reward --tickers NTES
 
 The second command should fail with an explanation that NTES data is missing. That is the intended behavior. Silently reading a differently named file would produce an apparently successful but mislabeled result.
 
-## Practice explaining your work
-
-Try answering these without reading the implementation:
+## Design questions
 
 - What input enters the program, and which checks happen before simulation?
 - Why use log returns, and what changed from the original simple-return model?
@@ -58,12 +56,10 @@ Try answering these without reading the implementation:
 - How do you know each horizon summarizes its own outcomes?
 - Which assumptions would you investigate before applying the model to real decisions?
 
-Describe the project's educational origin and the parts you have personally studied, changed, and tested. Use the code and tests as evidence of understanding; avoid claiming a production trading system or investment performance that this project does not demonstrate.
 
-## Small extensions to implement yourself
+## Possible extensions
 
 1. Add a median-path line to the plot. Decide whether you mean the median at each day or the path whose final value is nearest the terminal median; explain why those differ.
 2. Add a configurable historical date filter. Validate empty windows and include the selected dates in metadata.
 3. Compare daily rebalancing with buy-and-hold using synthetic prices where you can calculate the result by hand.
 
-Keep each extension separate, update the README with its actual behavior, and add a test for the mathematical or data-handling decision it introduces.
