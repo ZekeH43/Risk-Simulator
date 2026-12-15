@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from MCForecastTools import MCSimulation
+from risk_reward.simulation import MCSimulation
 
 
 @dataclass

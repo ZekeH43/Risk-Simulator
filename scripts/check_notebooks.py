@@ -32,7 +32,7 @@ def main():
             cwd=ROOT,
             check=True,
         )
-    print(f"Executed {len(notebooks)} notebooks. NTES explicitly skips when its CSV is absent.")
+    print(f"Executed {len(notebooks)} notebooks.")
 
 
 if __name__ == "__main__":

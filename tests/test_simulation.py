@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from MCForecastTools import MCSimulation
 from risk_reward.analysis import analyze_portfolio
+from risk_reward.simulation import MCSimulation
 
 
 @pytest.mark.parametrize(

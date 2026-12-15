@@ -21,7 +21,7 @@ These counts and dates were read from the committed CSVs. The filenames identify
 | SCYX | 1,257 | 2018-11-02 | 2023-11-01 |
 | VZ | 1,257 | 2018-11-02 | 2023-11-01 |
 
-There is **no NTES CSV**. The corresponding notebook explicitly skips calculation. NETTF and NTES are distinct symbols, so substituting NETTF would mislabel the result. The CLI reports available files when a requested symbol is missing.
+There is **no NTES CSV**, so NTES is not offered in the single-ticker notebook. NETTF and NTES are distinct symbols, so substituting NETTF would mislabel the result. The CLI reports available files when a requested symbol is missing.
 
 ## File contract
 
