@@ -1,6 +1,6 @@
 # Risk and Reward
 
-[![Python checks](https://github.com/ZekeH43/Risk-Simulator/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/Risk-Simulator/actions/workflows/python-checks.yml)
+[![Python checks](https://github.com/ZekeH43/monte-carlo-portfolio-simulator/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/monte-carlo-portfolio-simulator/actions/workflows/python-checks.yml)
 
 An educational Python project that turns historical price CSVs into reproducible Monte Carlo portfolio scenarios. It demonstrates data cleaning, NumPy simulation, pandas analysis, visualization, input validation, and automated testing.
 
@@ -35,8 +35,8 @@ No account, API key, or network connection is needed after installing dependenci
 Use **Python 3.11, 3.12 or 3.13** and Git. Clone the repository and enter it:
 
 ```bash
-git clone https://github.com/ZekeH43/Risk-Simulator.git
-cd Risk-Simulator
+git clone https://github.com/ZekeH43/monte-carlo-portfolio-simulator.git
+cd monte-carlo-portfolio-simulator
 ```
 
 **Windows PowerShell:**
