@@ -1,12 +1,24 @@
 # Risk and Reward
 
-[![Python checks](https://github.com/ZekeH43/Project-1/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/Project-1/actions/workflows/python-checks.yml)
+[![Python checks](https://github.com/ZekeH43/Risk-Simulator/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/Risk-Simulator/actions/workflows/python-checks.yml)
 
 An educational Python project that turns historical price CSVs into reproducible Monte Carlo portfolio scenarios. It demonstrates data cleaning, NumPy simulation, pandas analysis, visualization, input validation, and automated testing.
 
 **Start here:** run the CLI below, explore [Risk_Simulator.ipynb](Risk_Simulator.ipynb), then follow the [code walkthrough](docs/WALKTHROUGH.md).
 
 The included snapshot ends on **November 1, 2023**. These are scenarios under a simplified model, not current market forecasts or investment recommendations. Source price adjustments are unverified; see the [data notes](docs/DATA.md).
+
+## Example output
+
+A 50/50 NVDA and PFE portfolio, $15,000 starting value, 500 simulated paths, fitted on 1,257 shared trading days (November 2018 to November 2023). From [reports/example](reports/example/README.md):
+
+| Horizon | Median ending value | 95% of simulated outcomes | Paths ending below $15,000 |
+| --- | ---: | ---: | ---: |
+| 1 year | $18,586 | $9,473 to $34,759 | 27.4% |
+| 3 years | $28,500 | $9,753 to $93,296 | 13.6% |
+| 5 years | $41,621 | $9,531 to $183,794 | 8.0% |
+
+The range widens with horizon because simulated gains and losses compound over more years. These numbers describe the fitted model, not expected returns.
 
 ## What the project does
 
@@ -23,8 +35,8 @@ No account, API key, or network connection is needed after installing dependenci
 Use **Python 3.11 or 3.12** and Git. Clone the repository and enter it:
 
 ```bash
-git clone https://github.com/ZekeH43/Project-1.git
-cd Project-1
+git clone https://github.com/ZekeH43/Risk-Simulator.git
+cd Risk-Simulator
 ```
 
 **Windows PowerShell:**
@@ -99,7 +111,7 @@ Select **Restart Kernel and Run All Cells**. Source notebooks intentionally cont
 | [tests](tests) | Regression tests for data, math, reproducibility, CLI outputs, and ticker mappings |
 | [scripts/check_notebooks.py](scripts/check_notebooks.py) | Execute every notebook with a fresh Jupyter kernel |
 
-Read [WALKTHROUGH.md](docs/WALKTHROUGH.md) to follow one request through the code and practice explaining it. [MODEL.md](docs/MODEL.md) gives the equations and tradeoffs.
+Read [WALKTHROUGH.md](docs/WALKTHROUGH.md) to follow one request through the code. [MODEL.md](docs/MODEL.md) gives the equations and tradeoffs.
 
 ## Development checks
 
