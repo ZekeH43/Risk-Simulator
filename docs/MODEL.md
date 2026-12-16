@@ -1,6 +1,6 @@
 # How the scenario model works
 
-The implementation is in [MCForecastTools.py](../MCForecastTools.py). It estimates a distribution from historical observations, then samples possible paths under that distribution. It does not demonstrate out-of-sample forecasting performance.
+The implementation is in [risk_reward/simulation.py](../risk_reward/simulation.py). It estimates a distribution from historical observations, then samples possible paths under that distribution. It does not demonstrate out-of-sample forecasting performance.
 
 ## 1. Prepare prices and log returns
 

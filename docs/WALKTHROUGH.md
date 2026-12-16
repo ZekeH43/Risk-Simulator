@@ -12,7 +12,7 @@ python -m risk_reward --tickers NVDA PFE --weights 0.5 0.5 --years 1 3 5 --inves
 
 1. **`risk_reward/__main__.py`: collect settings.** `argparse` handles the ticker list, weights, horizons, and output options. Parse errors and invalid inputs produce readable errors with a nonzero exit status.
 2. **`risk_reward/data.py`: make a reliable price matrix.** `load_prices` reads exactly the requested files. It removes currency formatting, sorts dates, rejects unusable values, and keeps only shared dates. Column order preserves the relationship between tickers and weights.
-3. **`MCForecastTools.py`: fit and sample.** `MCSimulation` validates settings and copies input data. It calculates historical log returns, fits their mean and covariance, and generates seeded paths. Each path starts at 1 and compounds weighted asset growth factors.
+3. **`risk_reward/simulation.py`: fit and sample.** `MCSimulation` validates settings and copies input data. It calculates historical log returns, fits their mean and covariance, and generates seeded paths. Each path starts at 1 and compounds weighted asset growth factors.
 4. **`risk_reward/analysis.py`: compare horizons.** `analyze_portfolio` computes each horizon's terminal statistics separately and converts growth factors to values. It keeps the first simulation for preview charts.
 5. **Return to `__main__.py`: make the run inspectable.** The CLI writes the summary, metadata with source hashes, and optional PNGs. Notebooks call the same analysis functions rather than maintaining another copy of the algorithm.
 

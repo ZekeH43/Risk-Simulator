@@ -1,6 +1,6 @@
 # Risk and Reward
 
-[![Python checks](https://github.com/ZekeH43/Risk-Simulator/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/Risk-Simulator/actions/workflows/python-checks.yml)
+[![Python checks](https://github.com/ZekeH43/monte-carlo-portfolio-simulator/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/monte-carlo-portfolio-simulator/actions/workflows/python-checks.yml)
 
 An educational Python project that turns historical price CSVs into reproducible Monte Carlo portfolio scenarios. It demonstrates data cleaning, NumPy simulation, pandas analysis, visualization, input validation, and automated testing.
 
@@ -32,11 +32,11 @@ No account, API key, or network connection is needed after installing dependenci
 
 ## Quick start
 
-Use **Python 3.11 or 3.12** and Git. Clone the repository and enter it:
+Use **Python 3.12 or 3.13** and Git. Clone the repository and enter it:
 
 ```bash
-git clone https://github.com/ZekeH43/Risk-Simulator.git
-cd Risk-Simulator
+git clone https://github.com/ZekeH43/monte-carlo-portfolio-simulator.git
+cd monte-carlo-portfolio-simulator
 ```
 
 **Windows PowerShell:**
@@ -58,7 +58,7 @@ python -m pip install -r requirements.txt
 python -m risk_reward --plots
 ```
 
-If using Python 3.11, substitute `py -3.11` or `python3.11` when creating the environment. Run the remaining commands from the repository root.
+If using Python 3.13, substitute `py -3.13` or `python3.13` when creating the environment. Run the remaining commands from the repository root.
 
 The default run uses NVDA, 500 paths, 252 trading steps, seed 42, and a starting value of 2,500. It prints the historical date range and writes these files to the ignored `artifacts/` directory:
 
@@ -95,8 +95,7 @@ Select **Restart Kernel and Run All Cells**. Source notebooks intentionally cont
 | --- | --- |
 | [Risk_Simulator.ipynb](Risk_Simulator.ipynb) | Main walkthrough: data inspection, two-asset scenarios, plots, and interpretation |
 | [Simulation_Concepts.ipynb](Simulation_Concepts.ipynb) | Small synthetic examples of seeds, growth factors, and summary statistics |
-| Single-ticker notebooks, such as [AOSL_1.ipynb](AOSL_1.ipynb) | Compare 1-, 3-, 5-, 8-, 10-, and 15-year scenarios using the shared implementation |
-| [NTES_1.ipynb](NTES_1.ipynb) | Explains the missing NTES CSV and skips calculation until that exact dataset is supplied |
+| [Single_Ticker_Scenarios.ipynb](Single_Ticker_Scenarios.ipynb) | Set `TICKER` to any included symbol and compare 1-, 3-, 5-, 8-, 10-, and 15-year scenarios using the shared implementation |
 
 `NETTF_data.csv` is a different symbol and is never substituted for NTES. NETTF is available through the CLI. Long horizons are retained as a modeling exercise; compounding uncertain historical assumptions can produce extreme values.
 
@@ -105,7 +104,7 @@ Select **Restart Kernel and Run All Cells**. Source notebooks intentionally cont
 | Path | Responsibility |
 | --- | --- |
 | [risk_reward/data.py](risk_reward/data.py) | Read, validate, align, and fingerprint source data |
-| [MCForecastTools.py](MCForecastTools.py) | `MCSimulation`: sample paths, summarize outcomes, and plot |
+| [risk_reward/simulation.py](risk_reward/simulation.py) | `MCSimulation`: sample paths, summarize outcomes, and plot |
 | [risk_reward/analysis.py](risk_reward/analysis.py) | Run each horizon and convert growth factors into values |
 | [risk_reward/__main__.py](risk_reward/__main__.py) | Parse CLI arguments and save results |
 | [tests](tests) | Regression tests for data, math, reproducibility, CLI outputs, and ticker mappings |
@@ -123,11 +122,11 @@ python -m pytest -q
 python scripts/check_notebooks.py
 ```
 
-GitHub Actions runs these checks on Python 3.11 and 3.12. Notebook execution saves copies under `artifacts/notebooks/` and leaves the source files unchanged. The NTES notebook checks its intentional missing-data path; it does not produce NTES results without an NTES CSV.
+GitHub Actions runs these checks on Python 3.12 and 3.13. Notebook execution saves copies under `artifacts/notebooks/` and leaves the source files unchanged.
 
 ## Changes from the original experiment
 
-The original notebooks duplicated API setup and simulation code. This refactor corrects copied ticker references, per-horizon result reuse, weight validation, and mutable summary labels. It removes live-data dependencies, generated checkpoints, bytecode, and duplicate historical summary files.
+The original notebooks duplicated API setup and simulation code, with one near-identical notebook per ticker; a single parameterized notebook now replaces those twelve copies. This refactor corrects copied ticker references, per-horizon result reuse, weight validation, and mutable summary labels. It removes live-data dependencies, generated checkpoints, bytecode, and duplicate historical summary files.
 
 The model also changes from independent normal **simple returns** to correlated normal **log returns**. This preserves fitted cross-asset covariance and positive asset growth factors. Old and new results are different experiments, not a performance comparison.
 
